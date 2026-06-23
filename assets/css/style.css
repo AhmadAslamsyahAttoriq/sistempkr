@@ -1,0 +1,217 @@
+/* =============================================
+   SISTEM PARKIR KAMPUS — Main Stylesheet (FIX)
+   ============================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    color: #1a1f2e;
+    font-size: 14px;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+
+.sidebar {
+    width: 240px;
+    background: #1a1f2e;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: #4f7ef7;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+}
+
+.brand-name {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 0;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    transition: 0.15s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+}
+
+.sidebar-nav a.active {
+    background: rgba(79,126,247,0.15);
+    border-left-color: #4f7ef7;
+    color: #fff;
+}
+
+/* =============================================
+   MAIN CONTENT
+   ============================================= */
+
+.main {
+    margin-left: 240px;
+    flex: 1;
+}
+
+.content {
+    padding: 28px;
+}
+
+/* =============================================
+   DASHBOARD GRID FIX (INI PENTING)
+   ============================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* FIX */
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e5e8ef;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.stat-icon.blue { background: #e8f0fe; color: #185fa5; }
+.stat-icon.green { background: #e6f4ea; color: #2e7d32; }
+.stat-icon.amber { background: #fff3e0; color: #e65100; }
+.stat-icon.gray { background: #eef2f7; color: #374151; }
+
+.stat-label {
+    font-size: 12px;
+    color: #6b7280;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* =============================================
+   CARD
+   ============================================= */
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e8ef;
+    border-radius: 14px;
+}
+
+/* =============================================
+   BUTTON
+   ============================================= */
+
+.btn {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary { background: #4f7ef7; color: #fff; }
+.btn-success { background: #2e7d32; color: #fff; }
+.btn-warning { background: #e65100; color: #fff; }
+.btn-danger  { background: #b71c1c; color: #fff; }
+.btn-secondary { background: #e5e8ef; color: #333; }
+
+/* =============================================
+   TABLE
+   ============================================= */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* =============================================
+   RESPONSIVE (INI PENTING)
+   ============================================= */
+
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+    }
+}
