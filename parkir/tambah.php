@@ -17,36 +17,9 @@ $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $id_kendaraan = (int)$_POST['id_kendaraan'];
+    $id_kendaraan = (int) $_POST['id_kendaraan'];
     $tanggal      = mysqli_real_escape_string($conn, $_POST['tanggal']);
     $jam_masuk    = mysqli_real_escape_string($conn, $_POST['jam_masuk']);
-
-    $foto = "";
-
-    // Upload Foto
-    if (isset($_FILES['foto']) && $_FILES['foto']['error'] == 0) {
-
-        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
-        $namaFile = $_FILES['foto']['name'];
-        $tmpFile  = $_FILES['foto']['tmp_name'];
-        $ukuran   = $_FILES['foto']['size'];
-
-        $ext = strtolower(pathinfo($namaFile, PATHINFO_EXTENSION));
-
-        if (!in_array($ext, $allowed)) {
-            $error = "Format foto harus JPG, JPEG, PNG, atau WEBP.";
-        } elseif ($ukuran > 2 * 1024 * 1024) {
-            $error = "Ukuran foto maksimal 2 MB.";
-        } else {
-
-            $foto = time() . "_" . uniqid() . "." . $ext;
-
-            move_uploaded_file(
-                $tmpFile,
-                "../uploads/kendaraan/" . $foto
-            );
-        }
-    }
 
     if (!$id_kendaraan || empty($tanggal) || empty($jam_masuk)) {
         $error = "Semua field wajib diisi.";
@@ -54,12 +27,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($error)) {
 
-        mysqli_query($conn, "
+        $query = mysqli_query($conn, "
             INSERT INTO parkir
-            (id_kendaraan, tanggal, jam_masuk, status, foto)
+            (id_kendaraan, tanggal, jam_masuk, status)
             VALUES
-            ($id_kendaraan, '$tanggal', '$jam_masuk', 'Masuk', '$foto')
+            ('$id_kendaraan', '$tanggal', '$jam_masuk', 'Masuk')
         ");
+
+        if (!$query) {
+            die("Error Database: " . mysqli_error($conn));
+        }
 
         $_SESSION['msg'] = "Data parkir masuk berhasil dicatat.";
 
@@ -96,7 +73,7 @@ include "../includes/header.php";
         Catat Kendaraan Masuk
     </h3>
 
-    <form method="POST" enctype="multipart/form-data">
+    <form method="POST">
 
         <div class="form-group">
             <label class="form-label">
@@ -108,16 +85,15 @@ include "../includes/header.php";
 
                 <option value="">— Pilih Kendaraan —</option>
 
-                <?php while ($k = mysqli_fetch_assoc($kendaraan_list)):
-                    $sel = (isset($_POST['id_kendaraan']) && $_POST['id_kendaraan'] == $k['id_kendaraan']) ? 'selected' : '';
-                ?>
+                <?php while ($k = mysqli_fetch_assoc($kendaraan_list)): ?>
 
-                <option value="<?= $k['id_kendaraan'] ?>" <?= $sel ?>>
+                <option value="<?= $k['id_kendaraan'] ?>"
+                    <?= (isset($_POST['id_kendaraan']) && $_POST['id_kendaraan'] == $k['id_kendaraan']) ? 'selected' : '' ?>>
 
                     <?= htmlspecialchars($k['plat_nomor']) ?>
                     —
                     <?= htmlspecialchars($k['nama_pemilik']) ?>
-                    (<?= $k['jenis'] ?>)
+                    (<?= htmlspecialchars($k['jenis']) ?>)
 
                 </option>
 
@@ -152,23 +128,6 @@ include "../includes/header.php";
                 class="form-control"
                 value="<?= $_POST['jam_masuk'] ?? date('H:i') ?>"
                 required>
-        </div>
-
-        <div class="form-group">
-            <label class="form-label">
-                <i class="fa-solid fa-camera"></i>
-                Foto Kendaraan
-            </label>
-
-            <input
-                type="file"
-                name="foto"
-                class="form-control"
-                accept=".jpg,.jpeg,.png,.webp">
-
-            <small style="color:#6b7280;">
-                JPG, JPEG, PNG, WEBP (Maks. 2 MB)
-            </small>
         </div>
 
         <div style="display:flex;gap:10px;margin-top:24px;">
